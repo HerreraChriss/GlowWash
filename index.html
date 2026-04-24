@@ -1,0 +1,347 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Glow Wash | Lavandería Semi-Industrial</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary: #007bff;
+            --secondary: #00d4ff;
+            --dark: #1a1a1a;
+            --light: #f8f9fa;
+            --white: #ffffff;
+            --shadow: 0 10px 30px rgba(0,0,0,0.1);
+            --transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Poppins', sans-serif;
+        }
+        .logo-container {
+    display: flex;
+    align-items: center;
+}
+
+.main-logo {
+    height: 80px; 
+    width: auto;
+    object-fit: contain;
+    transition: var(--transition);
+}
+
+.main-logo:hover {
+    transform: scale(1.05); 
+}
+
+@media (max-width: 600px) {
+    .main-logo {
+        height: 60px;
+    }
+}
+
+        body {
+            background-color: var(--light);
+            color: var(--dark);
+            line-height: 1.6;
+        }
+
+        header {
+            background: var(--white);
+            padding: 1rem 5%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.05);
+        }
+
+        .logo {
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: var(--primary);
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .hero {
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            color: var(--white);
+            padding: 100px 5%;
+            text-align: center;
+            clip-path: ellipse(150% 100% at 50% 0%);
+        }
+
+        .hero h1 { font-size: 3rem; margin-bottom: 1rem; }
+        .hero p { font-size: 1.2rem; opacity: 0.9; margin-bottom: 2rem; }
+
+        .container {
+            max-width: 1100px;
+            margin: -50px auto 50px;
+            padding: 0 20px;
+        }
+
+        .calculator-card {
+            background: var(--white);
+            border-radius: 20px;
+            padding: 40px;
+            box-shadow: var(--shadow);
+            border-top: 5px solid var(--secondary);
+        }
+
+        .calculator-card h2 {
+            text-align: center;
+            margin-bottom: 30px;
+            color: var(--primary);
+        }
+
+        .grid-inputs {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 30px;
+        }
+
+        .input-group {
+            display: flex;
+            flex-direction: column;
+        }
+
+        label {
+            font-weight: 600;
+            margin-bottom: 10px;
+            font-size: 0.9rem;
+        }
+
+        input[type="number"] {
+            padding: 15px;
+            border: 2px solid #eee;
+            border-radius: 10px;
+            font-size: 1.1rem;
+            transition: var(--transition);
+        }
+
+        input[type="number"]:focus {
+            outline: none;
+            border-color: var(--primary);
+        }
+
+        .services-options {
+            margin-top: 20px;
+        }
+
+        .option-item {
+            display: flex;
+            align-items: center;
+            padding: 15px;
+            background: #fdfdfd;
+            border: 1px solid #eee;
+            border-radius: 10px;
+            margin-bottom: 10px;
+            cursor: pointer;
+            transition: var(--transition);
+        }
+
+        .option-item:hover {
+            border-color: var(--secondary);
+            transform: translateX(5px);
+        }
+
+        .option-item input {
+            margin-right: 15px;
+            width: 20px;
+            height: 20px;
+        }
+
+        .total-display {
+            text-align: center;
+            margin-top: 40px;
+            padding-top: 30px;
+            border-top: 2px dashed #eee;
+        }
+
+        .total-amount {
+            font-size: 3.5rem;
+            font-weight: 700;
+            color: var(--primary);
+            display: block;
+        }
+
+        .currency { font-size: 1.5rem; vertical-align: middle; }
+
+        .btn-order {
+            display: block;
+            width: 100%;
+            background: var(--primary);
+            color: var(--white);
+            padding: 18px;
+            border: none;
+            border-radius: 12px;
+            font-size: 1.2rem;
+            font-weight: 600;
+            margin-top: 30px;
+            cursor: pointer;
+            transition: var(--transition);
+            text-transform: uppercase;
+        }
+
+        .btn-order:hover {
+            background: var(--dark);
+            box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+            transform: translateY(-2px);
+        }
+
+        /* Info Matiguás */
+        .location-info {
+            text-align: center;
+            margin-top: 30px;
+            font-size: 0.85rem;
+            color: #777;
+        }
+
+        @media (max-width: 600px) {
+            .hero h1 { font-size: 2rem; }
+            .total-amount { font-size: 2.5rem; }
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+    <div class="logo-container">
+        <img src="Lavandería Semi-Industrial Glow Wash logo.png" alt="Glow Wash Logo" class="main-logo">
+    </div>
+    <div class="location-tag">📍 Matiguás, Matagalpa</div>
+</header>
+
+    <section class="hero">
+        <h1>Tu ropa impecable, siempre.</h1>
+        <p>Servicio semi-industrial de alta eficiencia para hogares y negocios.</p>
+    </section>
+
+    <div class="container">
+        <main class="calculator-card">
+            <h2>Calcula tu Presupuesto</h2>
+            
+            <div class="grid-inputs">
+                <div class="input-group">
+                    <label for="lbs">Peso de la carga (Libras)</label>
+                    <input type="number" id="lbs" value="1" min="1" placeholder="Ej: 10">
+                    <p style="font-size: 0.7rem; color: #999; margin-top: 5px;">*Lavado base incluido: C$ 15.00 / lb</p>
+                </div>
+
+                <div class="services-options">
+                    <label>Personaliza tu servicio:</label>
+                    
+                    <label class="option-item">
+                        <input type="checkbox" id="check-secado" checked>
+                        <span>Secado Industrial (+C$ 10.00 / lb)</span>
+                    </label>
+
+                    <label class="option-item">
+                        <input type="checkbox" id="check-planchado">
+                        <span>Planchado Profesional (+C$ 12.00 / lb)</span>
+                    </label>
+
+                    <label class="option-item">
+                        <input type="checkbox" id="check-express">
+                        <span>⚡ Entrega Express (+20% Total)</span>
+                    </label>
+                </div>
+            </div>
+
+            <div class="total-display">
+                <p>Monto Estimado a Pagar:</p>
+                <span class="total-amount"><span class="currency">C$</span> <span id="final-price">0.00</span></span>
+            </div>
+
+            <button class="btn-order" onclick="enviarWhatsApp()">
+                Solicitar Recolección vía WhatsApp
+            </button>
+
+            <div class="location-info">
+                Glow Wash Matiguás © 2026 | Ubicados estratégicamente para servirte mejor.
+            </div>
+        </main>
+    </div>
+
+    <script>
+        const inputLbs = document.getElementById('lbs');
+        const checkSecado = document.getElementById('check-secado');
+        const checkPlanchado = document.getElementById('check-planchado');
+        const checkExpress = document.getElementById('check-express');
+        const displayTotal = document.getElementById('final-price');
+
+        const PRECIOS = {
+            lavado: 15.00,
+            secado: 10.00,
+            planchado: 12.00,
+            express: 1.20
+        };
+
+        function calcularPresupuesto() {
+            let libras = parseFloat(inputLbs.value);
+            if (isNaN(libras) || libras < 0) libras = 0;
+
+            let subtotal = libras * PRECIOS.lavado;
+
+            if (checkSecado.checked) subtotal += (libras * PRECIOS.secado);
+            if (checkPlanchado.checked) subtotal += (libras * PRECIOS.planchado);
+
+            if (checkExpress.checked) subtotal *= PRECIOS.express;
+
+            animateValue(displayTotal, parseFloat(displayTotal.innerText), subtotal, 300);
+        }
+
+        function animateValue(obj, start, end, duration) {
+            let startTimestamp = null;
+            const step = (timestamp) => {
+                if (!startTimestamp) startTimestamp = timestamp;
+                const progress = Math.min((timestamp - startTimestamp) / duration, 1);
+                const current = (progress * (end - start) + start).toFixed(2);
+                obj.innerHTML = current;
+                if (progress < 1) {
+                    window.requestAnimationFrame(step);
+                }
+            };
+            window.requestAnimationFrame(step);
+        }
+
+        [inputLbs, checkSecado, checkPlanchado, checkExpress].forEach(element => {
+            element.addEventListener('input', calcularPresupuesto);
+        });
+        function enviarWhatsApp() {
+    const telefono = "50557805630"; 
+
+    const libras = document.getElementById('lbs').value;
+    const total = document.getElementById('final-price').innerText;
+    
+    let servicios = [];
+    if (document.getElementById('check-secado').checked) servicios.push("✅ Secado Industrial");
+    if (document.getElementById('check-planchado').checked) servicios.push("✅ Planchado Profesional");
+    if (document.getElementById('check-express').checked) servicios.push("⚡ Entrega Express");
+
+                const mensaje = `¡Hola Glow Wash! 
+Deseo solicitar un servicio de lavandería:
+
+ *Carga:* ${libras} Libras
+ *Servicios:* ${servicios.length > 0 ? servicios.join("\n") : "Solo Lavado Base"}
+
+ *Presupuesto estimado:* C$ ${total}
+
+¿Podrían confirmarme la recolección?  Matiguás`;
+
+    const mensajeCodificado = encodeURIComponent(mensaje);
+    
+    window.open(`https://wa.me/${telefono}?text=${mensajeCodificado}`, '_blank');
+}
+
+        calcularPresupuesto();
+    </script>
+</body>
+</html>
